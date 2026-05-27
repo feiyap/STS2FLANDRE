@@ -1,0 +1,17 @@
+{
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.aromaPrinciple": "[sine][blue]A clean template is ready for a new run.[/blue][/sine]",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.banter.alive.endTurnPing": "Turn complete.",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.banter.dead.endTurnPing": "I am out for now.",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.cardsModifierDescription": "Template Character cards can now appear in rewards and shops.",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.cardsModifierTitle": "Template Cards",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.description": "A sample character used to verify the RitsuLib template project.\nReplace this text with your own character concept after copying the template.",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.eventDeathPrevention": "Template Character keeps going.",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.goldMonologue": "This gold is enough to start testing.",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.possessiveAdjective": "their",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.pronounObject": "them",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.pronounPossessive": "theirs",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.pronounSubject": "they",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.title": "Template Character",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.titleObject": "Template Character",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.unlockText": "Complete a run as [pink]{Prerequisite}[/pink] to unlock this character."
+}

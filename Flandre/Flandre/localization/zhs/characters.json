@@ -1,0 +1,17 @@
+{
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.aromaPrinciple": "[sine][blue]新的旅程，从一份干净模板开始。[/blue][/sine]",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.banter.alive.endTurnPing": "回合结束。",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.banter.dead.endTurnPing": "我先撤退。",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.cardsModifierDescription": "模板角色的卡牌现在会出现在奖励和商店中。",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.cardsModifierTitle": "模板卡牌",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.description": "一个用于验证 RitsuLib 模板工程的示例角色。\n复制模板后，把这里替换成你的角色设定。",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.eventDeathPrevention": "模板角色继续坚持。",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.goldMonologue": "这些金币足够开始测试。",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.possessiveAdjective": "他的",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.pronounObject": "他",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.pronounPossessive": "他的",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.pronounSubject": "他",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.title": "模板角色",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.titleObject": "模板角色",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.unlockText": "用[pink]{Prerequisite}[/pink]进行一局游戏来解锁这个角色。"
+}

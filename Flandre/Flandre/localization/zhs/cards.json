@@ -1,0 +1,8 @@
+{
+  "FLANDRE_CARD_FLANDRE_STRIKE.title": "模板打击",
+  "FLANDRE_CARD_FLANDRE_STRIKE.description": "造成 {Damage:diff()} 点伤害。",
+  "FLANDRE_CARD_FLANDRE_STRIKE.smartDescription": "造成 {Damage:diff()} 点伤害。",
+  "FLANDRE_CARD_FLANDRE_DEFEND.title": "模板防御",
+  "FLANDRE_CARD_FLANDRE_DEFEND.description": "获得 {Block:diff()} 点格挡。",
+  "FLANDRE_CARD_FLANDRE_DEFEND.smartDescription": "获得 {Block:diff()} 点格挡。"
+}

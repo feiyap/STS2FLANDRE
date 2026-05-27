@@ -1,0 +1,8 @@
+{
+  "FLANDRE_CARD_FLANDRE_STRIKE.title": "Template Strike",
+  "FLANDRE_CARD_FLANDRE_STRIKE.description": "Deal {Damage:diff()} damage.",
+  "FLANDRE_CARD_FLANDRE_STRIKE.smartDescription": "Deal {Damage:diff()} damage.",
+  "FLANDRE_CARD_FLANDRE_DEFEND.title": "Template Defend",
+  "FLANDRE_CARD_FLANDRE_DEFEND.description": "Gain {Block:diff()} Block.",
+  "FLANDRE_CARD_FLANDRE_DEFEND.smartDescription": "Gain {Block:diff()} Block."
+}
