@@ -1,0 +1,6 @@
+{
+  "FLANDRE_KEYWORD_OVERKILL.title": "Overkill",
+  "FLANDRE_KEYWORD_OVERKILL.description": "When damage dealt exceeds the enemy's current HP, the excess is Overkill (overflow damage).",
+  "FLANDRE_KEYWORD_VENGEANCE.title": "Vengeance",
+  "FLANDRE_KEYWORD_VENGEANCE.description": "Current HP is at or below 50% of max HP."
+}

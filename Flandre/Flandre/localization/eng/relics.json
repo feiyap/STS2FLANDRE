@@ -1,5 +1,11 @@
 {
   "FLANDRE_RELIC_FLANDRE_RELIC.title": "Template Relic",
   "FLANDRE_RELIC_FLANDRE_RELIC.description": "At the start of each turn, draw [blue]{Cards}[/blue] card.",
-  "FLANDRE_RELIC_FLANDRE_RELIC.flavor": "A sample relic used to verify the template project."
+  "FLANDRE_RELIC_FLANDRE_RELIC.flavor": "A sample relic used to verify the template project.",
+  "FLANDRE_RELIC_DEATH_LINE_RELIC.title": "Line of Instant Death",
+  "FLANDRE_RELIC_DEATH_LINE_RELIC.description": "On [gold]Overkill[/gold], deal overflow damage to a random enemy.",
+  "FLANDRE_RELIC_DEATH_LINE_RELIC.flavor": "One cut; the pain lingers elsewhere.",
+  "FLANDRE_RELIC_DEATH_POINT_RELIC.title": "Point of Instant Death",
+  "FLANDRE_RELIC_DEATH_POINT_RELIC.description": "On [gold]Overkill[/gold], deal overflow damage to ALL enemies.",
+  "FLANDRE_RELIC_DEATH_POINT_RELIC.flavor": "One point; the whole room bleeds."
 }

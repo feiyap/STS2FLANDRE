@@ -13,5 +13,9 @@
   "FLANDRE_CHARACTER_FLANDRE_CHARACTER.pronounSubject": "他",
   "FLANDRE_CHARACTER_FLANDRE_CHARACTER.title": "模板角色",
   "FLANDRE_CHARACTER_FLANDRE_CHARACTER.titleObject": "模板角色",
-  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.unlockText": "用[pink]{Prerequisite}[/pink]进行一局游戏来解锁这个角色。"
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.unlockText": "用[pink]{Prerequisite}[/pink]进行一局游戏来解锁这个角色。",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.defeatMessage": "",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.flavor": "",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.selectMessage": "",
+  "FLANDRE_CHARACTER_FLANDRE_CHARACTER.victoryMessage": ""
 }

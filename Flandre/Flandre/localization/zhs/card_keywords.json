@@ -1,0 +1,6 @@
+{
+  "FLANDRE_KEYWORD_OVERKILL.title": "超杀",
+  "FLANDRE_KEYWORD_OVERKILL.description": "造成伤害超过敌人当前生命时，超出部分视为超杀（溢出伤害）。",
+  "FLANDRE_KEYWORD_VENGEANCE.title": "复仇",
+  "FLANDRE_KEYWORD_VENGEANCE.description": "生命值不超过最大生命值的 50%。"
+}

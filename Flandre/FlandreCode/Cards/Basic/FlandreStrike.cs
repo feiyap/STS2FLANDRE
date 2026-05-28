@@ -7,7 +7,7 @@ using Flandre.Characters;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
-namespace Flandre.Cards;
+namespace Flandre.Cards.Basic;
 
 // RegisterCard 会把这张牌交给 RitsuLib 自动注册。
 // RegisterCharacterStarterCard 会把它追加进 FlandreCharacter 的初始卡组。

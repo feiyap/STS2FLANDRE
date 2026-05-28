@@ -7,7 +7,7 @@ using Flandre.Characters;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
-namespace Flandre.Cards;
+namespace Flandre.Cards.Basic;
 
 // 防御牌和打击一样注册到角色卡池，并作为 4 张初始卡加入角色卡组。
 [RegisterCard(typeof(FlandreCardPool))]

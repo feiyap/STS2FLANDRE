@@ -1,0 +1,11 @@
+{
+  "FLANDRE_POWER_FLANDRE_SHRED_STRENGTH_POWER.title": "Shred",
+  "FLANDRE_POWER_FLANDRE_SHRED_STRENGTH_POWER.description": "Gain {Amount} Strength this turn.",
+  "FLANDRE_POWER_FLANDRE_SHRED_STRENGTH_POWER.smartDescription": "Gain {Amount} Strength this turn.",
+  "FLANDRE_POWER_FLANDRE_FRENZY_POWER.title": "Frenzy",
+  "FLANDRE_POWER_FLANDRE_FRENZY_POWER.description": "Deal {Amount} additional damage. Take {Amount} less damage from Attacks.\nAt the end of your turn, lose half of your Frenzy.",
+  "FLANDRE_POWER_FLANDRE_FRENZY_POWER.smartDescription": "Deal {Amount} additional damage. Take {Amount} less damage from Attacks.\nAt the end of your turn, lose half of your Frenzy.",
+  "FLANDRE_POWER_FLANDRE_WEAKNESS_POWER.title": "Weakness",
+  "FLANDRE_POWER_FLANDRE_WEAKNESS_POWER.description": "Attacks deal {DamageIncrease:percent()} more damage per stack.\nRemoved after taking damage.",
+  "FLANDRE_POWER_FLANDRE_WEAKNESS_POWER.smartDescription": "Attacks deal {DamageIncrease:percent()} more damage per stack ({Amount} stacks).\nRemoved after taking damage."
+}

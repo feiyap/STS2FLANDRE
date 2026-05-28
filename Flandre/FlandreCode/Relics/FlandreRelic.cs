@@ -10,9 +10,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Relics;
 
 // RegisterRelic 会把遗物注册进指定遗物池。
-// RegisterCharacterStarterRelic 会把它作为 FlandreCharacter 的初始遗物。
 [RegisterRelic(typeof(FlandreRelicPool))]
-[RegisterCharacterStarterRelic(typeof(FlandreCharacter))]
 public sealed class FlandreRelic : ModRelicTemplate
 {
     // 稀有度。
