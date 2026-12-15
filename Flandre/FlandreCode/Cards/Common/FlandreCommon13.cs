@@ -1,0 +1,53 @@
+using Flandre.Cards.Curses;
+using Flandre.Characters;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Scaffolding.Content;
+
+namespace Flandre.Cards.Common;
+
+/// <summary>
+///     饮血止渴：造成 8/11 点伤害，将 1 张饮血诅咒加入你的手牌。
+/// </summary>
+[RegisterCard(typeof(FlandreCardPool))]
+public sealed class FlandreCommon13 : ModCardTemplate
+{
+    private const int BaseEnergyCost = 0;
+    private const CardType CardKind = CardType.Attack;
+    private const CardRarity CardRarityValue = CardRarity.Common;
+    private const TargetType CardTarget = TargetType.AnyEnemy;
+    private const bool ShowInCardLibrary = true;
+
+    public override CardAssetProfile AssetProfile => new(
+        PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new DamageVar(8, ValueProp.Move)
+    ];
+
+    public FlandreCommon13() : base(BaseEnergyCost, CardKind, CardRarityValue, CardTarget, ShowInCardLibrary)
+    {
+    }
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target);
+
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .FromCard(this)
+            .Targeting(cardPlay.Target)
+            .Execute(choiceContext);
+
+        await FlandreBloodThirstCurse.CreateInHand(Owner, CombatState!);
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(3);
+    }
+}

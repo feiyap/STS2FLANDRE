@@ -14,7 +14,7 @@ public sealed class FlandreCharacter : ModCharacterTemplate<FlandreCardPool, Fla
 
     private const string SceneRoot = $"{Entry.ResPath}/scenes/characters";
     private const string ImageRoot = $"{Entry.ResPath}/images/characters";
-    private const string CharacterScenePath = $"{SceneRoot}/Flandre_character.tscn";
+    private const string CharacterScenePath = $"{SceneRoot}/flandre_character.tscn";
     private const string EnergyCounterScenePath = $"{SceneRoot}/Flandre_energy_counter.tscn";
     private const string MerchantScenePath = $"{SceneRoot}/Flandre_merchant.tscn";
     private const string RestSiteScenePath = $"{SceneRoot}/Flandre_rest_site.tscn";

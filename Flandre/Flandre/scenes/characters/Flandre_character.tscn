@@ -1,32 +1,48 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3 uid="uid://cvhjfo218ojdb"]
 
-[ext_resource type="Texture2D" path="res://Flandre/images/characters/Flandre_character_select.png" id="1_character"]
+[ext_resource type="Texture2D" uid="uid://npv2g2b6sxdf" path="res://00014-39241379712.png" id="1_tnesp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x2kqs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tnesp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_tnesp")
+}],
+"loop": true,
+"name": &"idle_loop",
+"speed": 60.0
+}]
 
 [node name="FlandreCharacter" type="Node2D"]
 
-[node name="Visuals" type="Sprite2D" parent="."]
+[node name="Visuals" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, -92)
-scale = Vector2(1.25, 1.25)
-texture = ExtResource("1_character")
+position = Vector2(4, -233)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_x2kqs")
+animation = &"idle_loop"
+autoplay = "idle_loop"
 
 [node name="Bounds" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = -82.0
-offset_top = -214.0
-offset_right = 82.0
-offset_bottom = 14.0
+offset_left = -119.0
+offset_top = -423.0
+offset_right = 97.0
+offset_bottom = -8.0
 
 [node name="IntentPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(24, -224)
+position = Vector2(-49, -338)
 
 [node name="CenterPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, -96)
+position = Vector2(-40, -279)
 
 [node name="TalkPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, -184)
+position = Vector2(0, -361)

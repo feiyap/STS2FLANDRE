@@ -1,3 +1,4 @@
+using Flandre.Cards;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -30,14 +31,22 @@ public sealed class FlandreFrenzyPower : ModPowerTemplate
         if (!props.IsPoweredAttack())
             return 0m;
 
+        var multiplier = GetEffectMultiplier();
+
         if (Owner == dealer)
-            return Amount;
+            return Amount * multiplier;
 
         if (target == Owner)
-            return -Amount;
+            return -Amount * multiplier;
 
         return 0m;
     }
+
+    private decimal GetEffectMultiplier() =>
+        Owner.GetPower<FlandreVengefulSoulPower>() is not null
+        && FlandreVengeanceRules.IsInVengeance(Owner)
+            ? 2m
+            : 1m;
 
     public override async Task AfterSideTurnEnd(
         PlayerChoiceContext choiceContext,
