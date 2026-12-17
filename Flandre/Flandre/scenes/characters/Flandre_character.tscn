@@ -1,48 +1,36 @@
-[gd_scene load_steps=3 format=3 uid="uid://cvhjfo218ojdb"]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Texture2D" uid="uid://npv2g2b6sxdf" path="res://00014-39241379712.png" id="1_tnesp"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_x2kqs"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_tnesp")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_tnesp")
-}],
-"loop": true,
-"name": &"idle_loop",
-"speed": 60.0
-}]
+[ext_resource type="SpineSkeletonDataResource" path="res://Flandre/images/characters/spine/flandre_battle.tres" id="1_flandre_spine"]
 
 [node name="FlandreCharacter" type="Node2D"]
 
-[node name="Visuals" type="AnimatedSprite2D" parent="."]
+[node name="Visuals" type="SpineSprite" parent="."]
+skeleton_data_res = ExtResource("1_flandre_spine")
+preview_skin = "default"
+preview_animation = "101_Neutral"
+preview_frame = false
+preview_time = 0.0
 unique_name_in_owner = true
-position = Vector2(4, -233)
-scale = Vector2(0.5, 0.5)
-sprite_frames = SubResource("SpriteFrames_x2kqs")
-animation = &"idle_loop"
-autoplay = "idle_loop"
+position = Vector2(30, -175)
+scale = Vector2(0.6, 0.6)
 
 [node name="Bounds" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = -119.0
-offset_top = -423.0
-offset_right = 97.0
-offset_bottom = -8.0
+offset_left = -125.0
+offset_top = -360.0
+offset_right = 115.0
+offset_bottom = 0.0
 
 [node name="IntentPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(-49, -338)
+position = Vector2(0, -340)
 
 [node name="CenterPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(-40, -279)
+position = Vector2(0, -195)
 
 [node name="TalkPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, -361)
+position = Vector2(40, -310)

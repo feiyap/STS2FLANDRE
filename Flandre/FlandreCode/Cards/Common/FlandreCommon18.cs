@@ -43,7 +43,8 @@ public sealed class FlandreCommon18 : ModCardTemplate
             Owner.Creature,
             DynamicVars.HpLoss.BaseValue,
             ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move,
-            this);
+            this,
+            cardPlay);
 
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
     }

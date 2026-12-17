@@ -4,9 +4,11 @@ using Flandre.Characters;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Keywords;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace Flandre.Cards.Uncommon;
@@ -27,7 +29,8 @@ public sealed class FlandreUncommon3 : ModCardTemplate
         FlandreVengeanceRules.IsInVengeance(Owner.Creature) ||
         CombatState?.HittableEnemies.Any(FlandreDamageCapRules.IsBelowHalfHealth) == true;
 
-    protected override IEnumerable<string> RegisteredKeywordIds => [FlandreVengeanceRules.KeywordId];
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        ModKeywordExtensions.ToHoverTips([FlandreVengeanceRules.KeywordId]);
 
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");

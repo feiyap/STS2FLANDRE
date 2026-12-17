@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Keywords;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace Flandre.Cards.Uncommon;
@@ -30,10 +31,8 @@ public sealed class FlandreUncommon1 : ModCardTemplate
     protected override bool ShouldGlowGoldInternal =>
         FlandreVengeanceRules.IsInVengeance(Owner.Creature);
 
-    protected override IEnumerable<string> RegisteredKeywordIds => [FlandreVengeanceRules.KeywordId];
-
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [HoverTipFactory.FromPower<FlandreFrenzyPower>()];
+        [HoverTipFactory.FromPower<FlandreFrenzyPower>(), ..ModKeywordExtensions.ToHoverTips([FlandreVengeanceRules.KeywordId])];
 
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
@@ -54,7 +53,7 @@ public sealed class FlandreUncommon1 : ModCardTemplate
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .Execute(choiceContext);
 
@@ -73,7 +72,8 @@ public sealed class FlandreUncommon1 : ModCardTemplate
             Owner.Creature,
             NonVengeanceHpLoss,
             ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move,
-            this);
+            this,
+            cardPlay);
 
         await CardPileCmd.Add(this, PileType.Hand);
     }

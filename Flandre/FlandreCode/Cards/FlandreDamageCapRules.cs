@@ -1,4 +1,5 @@
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -27,12 +28,13 @@ internal static class FlandreDamageCapRules
         CardModel card,
         Creature target,
         decimal damage,
-        bool ignoreTargetDamageCap)
+        bool ignoreTargetDamageCap,
+        CardPlay? cardPlay = null)
     {
         if (!ignoreTargetDamageCap)
         {
             await DamageCmd.Attack(damage)
-                .FromCard(card)
+                .FromCard(card, cardPlay)
                 .Targeting(target)
                 .Execute(choiceContext);
             return;
@@ -42,7 +44,7 @@ internal static class FlandreDamageCapRules
         try
         {
             await DamageCmd.Attack(damage)
-                .FromCard(card)
+                .FromCard(card, cardPlay)
                 .Targeting(target)
                 .Execute(choiceContext);
         }

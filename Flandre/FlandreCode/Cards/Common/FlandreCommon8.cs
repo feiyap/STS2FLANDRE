@@ -47,7 +47,7 @@ public sealed class FlandreCommon8 : ModCardTemplate
             damage += DynamicVars.ExtraDamage.BaseValue;
 
         await DamageCmd.Attack(damage)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .Execute(choiceContext);
     }

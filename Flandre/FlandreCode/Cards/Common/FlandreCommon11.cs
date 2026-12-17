@@ -4,9 +4,11 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Keywords;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace Flandre.Cards.Common;
@@ -25,7 +27,8 @@ public sealed class FlandreCommon11 : ModCardTemplate
     private const TargetType CardTarget = TargetType.AnyEnemy;
     private const bool ShowInCardLibrary = true;
 
-    protected override IEnumerable<string> RegisteredKeywordIds => [OverkillKeywordId];
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        ModKeywordExtensions.ToHoverTips([OverkillKeywordId]);
 
     public override bool GainsBlock => true;
 
@@ -46,7 +49,7 @@ public sealed class FlandreCommon11 : ModCardTemplate
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
         var attackCommand = await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .Execute(choiceContext);
 

@@ -50,7 +50,7 @@ public sealed class FlandreUncommon2 : ModCardTemplate
             primaryDamage += DynamicVars.ExtraDamage.BaseValue;
 
         await DamageCmd.Attack(primaryDamage)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .Execute(choiceContext);
 
@@ -58,7 +58,7 @@ public sealed class FlandreUncommon2 : ModCardTemplate
         if (secondaryTarget != null)
         {
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this)
+                .FromCard(this, cardPlay)
                 .Targeting(secondaryTarget)
                 .Execute(choiceContext);
         }

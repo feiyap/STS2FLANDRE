@@ -3,9 +3,11 @@ using Flandre.Characters;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Keywords;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace Flandre.Cards.Basic;
@@ -26,7 +28,8 @@ public sealed class FlandreVengeance : ModCardTemplate
     protected override bool ShouldGlowGoldInternal =>
         FlandreVengeanceRules.IsInVengeance(Owner.Creature);
 
-    protected override IEnumerable<string> RegisteredKeywordIds => [FlandreVengeanceRules.KeywordId];
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        ModKeywordExtensions.ToHoverTips([FlandreVengeanceRules.KeywordId]);
 
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
@@ -51,10 +54,11 @@ public sealed class FlandreVengeance : ModCardTemplate
             Owner.Creature,
             DynamicVars.HpLoss.BaseValue,
             ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move,
-            this);
+            this,
+            cardPlay);
 
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .Execute(choiceContext);
 

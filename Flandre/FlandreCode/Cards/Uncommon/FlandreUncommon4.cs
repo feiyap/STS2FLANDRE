@@ -58,7 +58,8 @@ public sealed class FlandreUncommon4 : ModCardTemplate
                 Owner.Creature,
                 hpLoss,
                 ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move,
-                this);
+                this,
+                cardPlay);
         }
 
         var lostHp = Math.Max(0m, Owner.Creature.MaxHp - Owner.Creature.CurrentHp);
@@ -66,7 +67,7 @@ public sealed class FlandreUncommon4 : ModCardTemplate
         if (lostHp > 0)
         {
             await DamageCmd.Attack(lostHp)
-                .FromCard(this)
+                .FromCard(this, cardPlay)
                 .Targeting(cardPlay.Target)
                 .Execute(choiceContext);
         }

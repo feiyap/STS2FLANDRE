@@ -48,7 +48,8 @@ public sealed class FlandreCommon20 : ModCardTemplate
             Owner.Creature,
             DynamicVars.HpLoss.BaseValue,
             ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move,
-            this);
+            this,
+            cardPlay);
 
         await PowerCmd.Apply<FlandreFrenzyPower>(
             choiceContext,

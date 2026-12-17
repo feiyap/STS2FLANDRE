@@ -60,7 +60,7 @@ public sealed class FlandreUncommon15 : ModCardTemplate
 
         var damage = DynamicVars.Damage.BaseValue + CalculateBonusDamage(cardPlay.Target);
         await DamageCmd.Attack(damage)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .Execute(choiceContext);
     }

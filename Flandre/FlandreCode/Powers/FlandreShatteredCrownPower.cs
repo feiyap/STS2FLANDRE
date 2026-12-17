@@ -79,7 +79,6 @@ public sealed class FlandreShatteredCrownPower : ModPowerTemplate
                 Owner,
                 DynamicVars[HpLossKey].BaseValue,
                 ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move,
-                null,
                 null);
 
             if (player.PlayerCombatState.Hand.Cards.Count == 0)

@@ -1,0 +1,163 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://Flandre/scenes/vfx/Flandre_vengeance_aura.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Flandre/images/vfx/vengeance/shadow_cloud_Red.png" id="2_mist"]
+[ext_resource type="Texture2D" path="res://Flandre/images/vfx/vengeance/ef_Fire_Aura_01_5.png" id="3_aura"]
+[ext_resource type="Texture2D" path="res://Flandre/images/vfx/vengeance/ef_fire_flame_02_Red_nega_0.png" id="4_flame"]
+[ext_resource type="Texture2D" path="res://Flandre/images/vfx/vengeance/ef_Spark_Line_01.png" id="5_spark"]
+[ext_resource type="Texture2D" path="res://Flandre/images/vfx/vengeance/BrShot_1021002_Blast_Ring.png" id="6_ring"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_mist"]
+offsets = PackedFloat32Array(0, 0.25, 0.72, 1)
+colors = PackedColorArray(0.55, 0.02, 0.06, 0, 0.75, 0.04, 0.1, 0.42, 0.42, 0.01, 0.05, 0.24, 0.2, 0, 0.02, 0)
+
+[sub_resource type="Gradient" id="Gradient_aura"]
+offsets = PackedFloat32Array(0, 0.18, 0.62, 1)
+colors = PackedColorArray(1, 0.35, 0.35, 0, 1, 0.16, 0.22, 0.78, 0.88, 0.04, 0.12, 0.48, 0.45, 0, 0.05, 0)
+
+[sub_resource type="Gradient" id="Gradient_front_wisp"]
+offsets = PackedFloat32Array(0, 0.22, 0.68, 1)
+colors = PackedColorArray(1, 0.42, 0.48, 0, 1, 0.14, 0.26, 0.54, 0.85, 0.04, 0.14, 0.28, 0.4, 0, 0.06, 0)
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
+colors = PackedColorArray(1, 0.82, 0.65, 0, 1, 0.45, 0.38, 0.95, 1, 0.12, 0.2, 0.68, 0.7, 0.02, 0.08, 0)
+
+[sub_resource type="Curve" id="Curve_scale_grow"]
+_data = [Vector2(0, 0.55), 0.0, 1.4, 0, 0, Vector2(0.45, 1.05), 0.0, 0.0, 0, 0, Vector2(1, 0.45), -1.1, 0.0, 0, 0]
+point_count = 3
+
+[node name="FlandreVengeanceAura" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="DarkMist" type="CPUParticles2D" parent="."]
+z_index = -2
+position = Vector2(0, -145)
+emitting = false
+amount = 16
+texture = ExtResource("2_mist")
+lifetime = 1.35
+preprocess = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(90, 95)
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, -45)
+initial_velocity_min = 25.0
+initial_velocity_max = 65.0
+angular_velocity_min = -45.0
+angular_velocity_max = 45.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.85
+scale_amount_max = 1.45
+scale_amount_curve = SubResource("Curve_scale_grow")
+color_ramp = SubResource("Gradient_mist")
+
+[node name="AuraFlames" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+z_index = -1
+position = Vector2(0, -110)
+emitting = false
+amount = 34
+texture = ExtResource("3_aura")
+lifetime = 0.95
+preprocess = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(100, 72)
+direction = Vector2(0, -1)
+spread = 22.0
+gravity = Vector2(0, -90)
+initial_velocity_min = 95.0
+initial_velocity_max = 205.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+tangential_accel_min = -35.0
+tangential_accel_max = 35.0
+angle_min = -30.0
+angle_max = 30.0
+scale_amount_min = 0.85
+scale_amount_max = 1.6
+scale_amount_curve = SubResource("Curve_scale_grow")
+color_ramp = SubResource("Gradient_aura")
+
+[node name="FrontWisps" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+z_index = 1
+position = Vector2(0, -115)
+emitting = false
+amount = 14
+texture = ExtResource("4_flame")
+lifetime = 0.85
+preprocess = 0.3
+emission_shape = 2
+emission_sphere_radius = 102.0
+direction = Vector2(0, -1)
+spread = 26.0
+gravity = Vector2(0, -65)
+initial_velocity_min = 70.0
+initial_velocity_max = 145.0
+tangential_accel_min = 45.0
+tangential_accel_max = 95.0
+angle_min = -25.0
+angle_max = 25.0
+scale_amount_min = 0.55
+scale_amount_max = 1.05
+scale_amount_curve = SubResource("Curve_scale_grow")
+color_ramp = SubResource("Gradient_front_wisp")
+
+[node name="RisingSparks" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+z_index = 1
+position = Vector2(0, -135)
+emitting = false
+amount = 24
+texture = ExtResource("5_spark")
+lifetime = 1.05
+preprocess = 0.35
+particle_flag_align_y = true
+emission_shape = 3
+emission_rect_extents = Vector2(120, 110)
+direction = Vector2(0, -1)
+spread = 32.0
+gravity = Vector2(0, -75)
+initial_velocity_min = 115.0
+initial_velocity_max = 235.0
+tangential_accel_min = -65.0
+tangential_accel_max = 65.0
+scale_amount_min = 0.22
+scale_amount_max = 0.52
+color_ramp = SubResource("Gradient_spark")
+
+[node name="BurstRing" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_add")
+z_index = 2
+position = Vector2(0, -180)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("6_ring")
+
+[node name="BurstSparks" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+z_index = 2
+position = Vector2(0, -180)
+emitting = false
+amount = 28
+texture = ExtResource("5_spark")
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.92
+particle_flag_align_y = true
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 240.0
+initial_velocity_max = 520.0
+damping_min = 380.0
+damping_max = 520.0
+scale_amount_min = 0.35
+scale_amount_max = 0.85
+color_ramp = SubResource("Gradient_spark")

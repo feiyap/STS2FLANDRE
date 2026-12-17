@@ -66,8 +66,7 @@ public sealed class FlandreFrenziedBloodPower : ModPowerTemplate
                 enemies,
                 DynamicVars[DamageKey].BaseValue,
                 ValueProp.Move,
-                Owner,
-                null);
+                Owner);
         }
     }
 }

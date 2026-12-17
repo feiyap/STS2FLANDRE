@@ -40,7 +40,7 @@ public sealed class FlandreCommon7 : ModCardTemplate
         foreach (var target in this.GetTargets(cardPlay.Target))
         {
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this)
+                .FromCard(this, cardPlay)
                 .Targeting(target)
                 .Execute(choiceContext);
         }

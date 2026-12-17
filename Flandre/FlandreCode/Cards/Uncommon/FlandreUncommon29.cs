@@ -4,8 +4,10 @@ using Flandre.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Keywords;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace Flandre.Cards.Uncommon;
@@ -24,7 +26,8 @@ public sealed class FlandreUncommon29 : ModCardTemplate
     private const TargetType CardTarget = TargetType.Self;
     private const bool ShowInCardLibrary = true;
 
-    protected override IEnumerable<string> RegisteredKeywordIds => [FlandreVengeanceRules.KeywordId];
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        ModKeywordExtensions.ToHoverTips([FlandreVengeanceRules.KeywordId]);
 
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");

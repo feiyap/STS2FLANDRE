@@ -61,6 +61,7 @@ public sealed class FlandreInnerDesirePower : ModPowerTemplate
     public override async Task AfterDeath(
         PlayerChoiceContext choiceContext,
         Creature creature,
+        CardModel? source,
         bool wasRemovalPrevented,
         float deathAnimLength)
     {
@@ -91,8 +92,7 @@ public sealed class FlandreInnerDesirePower : ModPowerTemplate
                 targets,
                 DynamicVars[DamageKey].BaseValue,
                 ValueProp.Move,
-                Owner,
-                null);
+                Owner);
         }
 
         if (Owner.IsAlive)
@@ -125,21 +125,13 @@ public sealed class FlandreInnerDesirePower : ModPowerTemplate
             var existing = PowerCmd.FindExistingInstanceForStacking(debuff, target, debuff.Applier);
             if (existing != null)
             {
-                IgnoreTemporaryNextInstance(existing);
                 await PowerCmd.ModifyAmount(choiceContext, existing, debuff.Amount, debuff.Applier, null);
             }
             else
             {
                 var copy = (PowerModel)debuff.ClonePreservingMutability();
-                IgnoreTemporaryNextInstance(copy);
                 await PowerCmd.Apply(choiceContext, copy, target, debuff.Amount, debuff.Applier, null);
             }
         }
-    }
-
-    private static void IgnoreTemporaryNextInstance(PowerModel power)
-    {
-        if (power is ITemporaryPower temporaryPower)
-            temporaryPower.IgnoreNextInstance();
     }
 }

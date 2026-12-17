@@ -1,4 +1,7 @@
+using Flandre.Settings;
 using Godot;
+using MegaCrit.Sts2.Core.Animation;
+using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -10,21 +13,39 @@ namespace Flandre.Characters;
 [RegisterCharacter]
 public sealed class FlandreCharacter : ModCharacterTemplate<FlandreCardPool, FlandreRelicPool, FlandrePotionPool>
 {
-    public static readonly Color ThemeColor = new(0.42f, 0.65f, 0.72f);
+    public static readonly Color ThemeColor = new(0.86f, 0.22f, 0.28f);
 
     private const string SceneRoot = $"{Entry.ResPath}/scenes/characters";
     private const string ImageRoot = $"{Entry.ResPath}/images/characters";
-    private const string CharacterScenePath = $"{SceneRoot}/flandre_character.tscn";
+    private const string CharacterScenePath = $"{SceneRoot}/Flandre_character.tscn";
+    private const string CharacterStaticScenePath = $"{SceneRoot}/Flandre_character_static.tscn";
     private const string EnergyCounterScenePath = $"{SceneRoot}/Flandre_energy_counter.tscn";
     private const string MerchantScenePath = $"{SceneRoot}/Flandre_merchant.tscn";
+    private const string MerchantStaticScenePath = $"{SceneRoot}/Flandre_merchant_static.tscn";
     private const string RestSiteScenePath = $"{SceneRoot}/Flandre_rest_site.tscn";
+    private const string RestSiteStaticScenePath = $"{SceneRoot}/Flandre_rest_site_static.tscn";
     private const string CharacterSelectBgScenePath = $"{SceneRoot}/Flandre_character_select_bg.tscn";
+    private const string CharacterSelectBgStaticScenePath = $"{SceneRoot}/Flandre_character_select_bg_static.tscn";
+
+    private static string ActiveCharacterScenePath =>
+        FlandreModSettingsStore.UseStaticInGameArt ? CharacterStaticScenePath : CharacterScenePath;
+
+    private static string ActiveMerchantScenePath =>
+        FlandreModSettingsStore.UseStaticInGameArt ? MerchantStaticScenePath : MerchantScenePath;
+
+    private static string ActiveRestSiteScenePath =>
+        FlandreModSettingsStore.UseStaticInGameArt ? RestSiteStaticScenePath : RestSiteScenePath;
+
+    private static string ActiveCharacterSelectBgScenePath =>
+        FlandreModSettingsStore.UseStaticCharacterSelectArt
+            ? CharacterSelectBgStaticScenePath
+            : CharacterSelectBgScenePath;
 
     // 角色名称颜色。
     public override Color NameColor => ThemeColor;
 
     // 能量图标轮廓颜色。
-    public override Color EnergyLabelOutlineColor => new(0.08f, 0.18f, 0.24f);
+    public override Color EnergyLabelOutlineColor => new(0.24f, 0.06f, 0.10f);
 
     // 地图绘制颜色。
     public override Color MapDrawingColor => ThemeColor;
@@ -36,25 +57,24 @@ public sealed class FlandreCharacter : ModCharacterTemplate<FlandreCardPool, Fla
     public override int StartingHp => 75;
     public override int StartingGold => 99;
 
-    // CharacterAssetProfile 按类别拆分。你只写需要替换的部分，其他字段会保留回退。
-    // AssetProfile 只指定模板自带的静态占位资源；没有复制的音频、拖尾、转场等资源继续从占位角色回退。
+    // CharacterAssetProfile 按类别拆分，根据设置项在动态 Spine 与静态立绘之间切换。
     public override CharacterAssetProfile AssetProfile => new(
         Scenes: new CharacterSceneAssetSet(
             // 人物模型 tscn 路径。
-            VisualsPath: CharacterScenePath,
+            VisualsPath: ActiveCharacterScenePath,
             // 能量表盘 tscn 路径。
             EnergyCounterPath: EnergyCounterScenePath,
             // 商店人物场景。
-            MerchantAnimPath: MerchantScenePath,
+            MerchantAnimPath: ActiveMerchantScenePath,
             // 篝火休息场景。
-            RestSiteAnimPath: RestSiteScenePath),
+            RestSiteAnimPath: ActiveRestSiteScenePath),
         Ui: new CharacterUiAssetSet(
             // 人物头像路径。
             IconTexturePath: $"{ImageRoot}/Flandre_character_icon.png",
             // 人物头像轮廓。
             IconOutlineTexturePath: $"{ImageRoot}/Flandre_character_icon_outline.png",
             // 人物选择背景。
-            CharacterSelectBgPath: CharacterSelectBgScenePath,
+            CharacterSelectBgPath: ActiveCharacterSelectBgScenePath,
             // 人物选择图标。
             CharacterSelectIconPath: $"{ImageRoot}/Flandre_character_select.png",
             // 人物选择图标-锁定状态。
@@ -68,16 +88,48 @@ public sealed class FlandreCharacter : ModCharacterTemplate<FlandreCardPool, Fla
     // 如果你的人物不需要时间线小故事，加上这句。
     public override bool RequiresEpochAndTimeline => false;
 
-    // 攻击和施法动画延迟，以对齐动画。静态占位资源不需要延迟。
-    public override float AttackAnimDelay => 0f;
-    public override float CastAnimDelay => 0f;
+    // 攻击和施法动画延迟，以对齐 Spine 动画；静态模式不需要延迟。
+    public override float AttackAnimDelay => FlandreModSettingsStore.UseStaticInGameArt ? 0f : 0.15f;
+    public override float CastAnimDelay => FlandreModSettingsStore.UseStaticInGameArt ? 0f : 0.25f;
 
-    // 让 RitsuLib 把普通 Godot 场景转换成游戏需要的 NCreatureVisuals。
-    // 自动转换人物场景，让你不需要手动挂脚本。复制即可。
+    // 动态立绘模式绑定战斗 Spine 动画状态机；静态模式回退原版非 Spine 处理。
+    // 死亡采用 die -> die_loop 持续倒地循环，不再回到站立姿势；并补齐 Revive 起身分支。
+    protected override CreatureAnimator? SetupCustomCreatureAnimator(MegaSprite controller)
+    {
+        if (FlandreModSettingsStore.UseStaticInGameArt)
+            return null;
+
+        var idle = new AnimState("101_Neutral", isLooping: true);
+        var die = new AnimState("die", isLooping: false);
+        var dieLoop = new AnimState("die_loop", isLooping: true);
+        die.NextState = dieLoop;
+
+        var revive = new AnimState("revive", isLooping: false) { NextState = idle };
+        die.AddBranch("Revive", revive);
+        dieLoop.AddBranch("Revive", revive);
+
+        var hit = new AnimState("110_Damage", isLooping: false) { NextState = idle };
+        var attack = new AnimState("120_Attack", isLooping: false) { NextState = idle };
+        var cast = new AnimState("201_Skill", isLooping: false) { NextState = idle };
+        var relaxed = new AnimState("305_Victory", isLooping: true);
+        relaxed.AddBranch("Idle", idle);
+
+        var animator = new CreatureAnimator(idle, controller);
+        animator.AddAnyState("Idle", idle);
+        animator.AddAnyState("Dead", die);
+        animator.AddAnyState("Hit", hit);
+        animator.AddAnyState("Attack", attack);
+        animator.AddAnyState("Cast", cast);
+        animator.AddAnyState("Relaxed", relaxed);
+        animator.AddAnyState("Revive", revive);
+        return animator;
+    }
+
+    // 让 RitsuLib 把当前选中的角色场景（动态 Spine 或静态占位）转换成游戏需要的 NCreatureVisuals。
     protected override NCreatureVisuals? TryCreateCreatureVisuals()
     {
         return RitsuGodotNodeFactories.CreateFromScenePath<NCreatureVisuals>(
-            CharacterScenePath);
+            ActiveCharacterScenePath);
     }
 
     // 攻击建筑师的攻击特效列表。
