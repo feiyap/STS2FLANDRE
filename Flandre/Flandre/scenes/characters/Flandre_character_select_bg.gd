@@ -15,6 +15,10 @@ const CRACK_SFX_PATHS := [
 const SHATTER_SFX_PATH := "res://Flandre/audio/sfx/shatter.wav"
 const NORMAL_VOICE_DIR := "res://Flandre/audio/voices/normal"
 const DESTROYER_VOICE_DIR := "res://Flandre/audio/voices/destroyer"
+const DESTROYER_SHATTER_VOICES := [
+	"res://Flandre/audio/voices/destroyer/voice_1021002_074.ogg",
+	"res://Flandre/audio/voices/destroyer/voice_1021002_099.ogg",
+]
 
 const NORMAL_REACTIONS := [
 	["402_Smile", "502_Smile"],
@@ -58,12 +62,15 @@ var _destroyer_res: SpineSkeletonDataResource = null
 
 
 func _ready() -> void:
+	var bus := _resolve_sfx_bus()
 	_sfx_player = AudioStreamPlayer.new()
 	_sfx_player.name = "CrackSfxPlayer"
+	_sfx_player.bus = bus
 	add_child(_sfx_player)
 
 	_voice_player = AudioStreamPlayer.new()
 	_voice_player.name = "VoicePlayer"
+	_voice_player.bus = bus
 	add_child(_voice_player)
 
 	_normal_voices = _scan_audio_streams(NORMAL_VOICE_DIR)
@@ -224,7 +231,11 @@ func _transform_to_destroyer(click_pos: Vector2) -> void:
 		bg_tw.tween_property(_background, "modulate", Color(0.88, 0.56, 0.60, 1.0), 0.35)
 
 	_play_bounce(1.10)
-	_play_voice_from_pool(_destroyer_voices)
+	var awaken_pool: Array = []
+	for p in DESTROYER_SHATTER_VOICES:
+		if ResourceLoader.exists(p):
+			awaken_pool.append(p)
+	_play_voice_from_pool(awaken_pool if not awaken_pool.is_empty() else _destroyer_voices)
 
 
 func _play_standing_reaction(expr_anim: String, talk_anim: String, hold_sec: float) -> void:
@@ -270,14 +281,30 @@ func _play_sfx(path: String) -> void:
 func _play_voice_from_pool(pool: Array) -> void:
 	if _voice_player == null or pool.is_empty():
 		return
+	if not bool(ProjectSettings.get_setting("flandre/voice_enabled", true)):
+		return
+	var vol_db := float(ProjectSettings.get_setting("flandre/voice_volume_db", 0.0))
+	if vol_db <= -79.0:
+		return
 	var idx := randi() % pool.size()
 	if pool.size() > 1 and idx == _last_voice_idx:
 		idx = (idx + 1) % pool.size()
 	_last_voice_idx = idx
 	var stream := ResourceLoader.load(pool[idx]) as AudioStream
 	if stream != null:
+		_voice_player.volume_db = vol_db
 		_voice_player.stream = stream
 		_voice_player.play()
+		var len_sec := stream.get_length()
+		if len_sec > 0.0:
+			_reaction_reset_timer = maxf(_reaction_reset_timer, clampf(len_sec, 1.4, 3.2))
+
+
+func _resolve_sfx_bus() -> StringName:
+	for candidate in ["SFX", "Sfx", "sfx"]:
+		if AudioServer.get_bus_index(candidate) >= 0:
+			return StringName(candidate)
+	return &"Master"
 
 
 func _scan_audio_streams(dir_path: String) -> Array:

@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using Flandre.Audio;
 using Flandre.Cards;
 using Flandre.Settings;
 using Godot;
@@ -345,6 +346,7 @@ public static class FlandreVengeanceVisuals
                     StopTimers();
                     SetAuraActive(false);
                     ApplyExpression(ExprSad, force: true);
+                    FlandreVoicePlayer.PlayDefeat();
                     break;
 
                 case "Revive":
@@ -355,6 +357,7 @@ public static class FlandreVengeanceVisuals
                         SetAuraActive(true);
                     SyncIdleExpression(force: true);
                     ScheduleBlink();
+                    FlandreVoicePlayer.PlayRevive();
                     break;
 
                 case "Relaxed":
@@ -364,24 +367,29 @@ public static class FlandreVengeanceVisuals
                     _inTempExpression = false;
                     StopTimers();
                     ApplyExpression(ExprSmile, force: true);
+                    FlandreVoicePlayer.PlayVictory();
                     break;
 
                 case "Hit":
                     if (_isDead || !_entity.IsAlive)
                         return;
                     PlayTemporaryExpression(_isDestroyer ? ExprAngry : ExprSurprised, 0.65);
+                    if (_isDestroyer || !FlandreVengeanceRules.IsInVengeance(_entity))
+                        FlandreVoicePlayer.PlayHit();
                     break;
 
                 case "Attack":
                     if (_isDead || !_entity.IsAlive)
                         return;
                     PlayTemporaryExpression(_isDestroyer ? ExprDestroyerInsanity : ExprAngry, 1.10);
+                    FlandreVoicePlayer.PlayAttack(_isDestroyer);
                     break;
 
                 case "Cast":
                     if (_isDead || !_entity.IsAlive)
                         return;
                     PlayTemporaryExpression(_isDestroyer ? ExprDestroyerInsanity : ExprNormalSerious, 1.30);
+                    FlandreVoicePlayer.PlayCast(_isDestroyer);
                     break;
 
                 case "Idle":
@@ -422,6 +430,7 @@ public static class FlandreVengeanceVisuals
 
             SyncIdleExpression(force: true);
             ScheduleBlink();
+            FlandreVoicePlayer.PlayCombatStart(_isDestroyer);
         }
 
         private void ApplyInitialDestroyerSkin()
@@ -554,6 +563,7 @@ public static class FlandreVengeanceVisuals
                     PlayTemporaryExpression(ExprDestroyerInsanity, 1.60);
                     SetAuraActive(true);
                     PlayAuraBurst();
+                    FlandreVoicePlayer.PlayVengeanceAwaken();
                 }
 
                 var settleTween = _node.CreateTween();
