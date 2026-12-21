@@ -1,9 +1,9 @@
 {
   "id": "Flandre",
-  "name": "Flandre",
+  "name": "Flandre Scarlet (芙兰朵露·斯卡雷特)",
   "pck_name": "Flandre",
   "author": "Author",
-  "description": "A starter Slay the Spire 2 mod template built on RitsuLib.",
+  "description": "Adds Flandre Scarlet from Touhou Project as a playable character in Slay the Spire 2, featuring Vengeance, Frenzy, Overkill, Taboo, and Curse archetypes.",
   "version": "0.0.0",
   "has_pck": true,
   "has_dll": true,

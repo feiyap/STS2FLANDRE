@@ -14,7 +14,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Uncommon;
 
 /// <summary>
-///     无尽的愤怒：造成 3/5 点伤害并获得 1 层狂暴；不处于复仇状态时失去 3 点生命并将此牌返回手牌。
+///     无尽的愤怒：造成 3/5 点伤害并获得 1 层狂暴；不处于复仇状态时失去 3 点生命，将此牌返回手牌且本回合费用变为 1。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreUncommon1 : ModCardTemplate
@@ -75,6 +75,8 @@ public sealed class FlandreUncommon1 : ModCardTemplate
             this,
             cardPlay);
 
+        EnergyCost.SetThisTurn(1);
+        InvokeEnergyCostChanged();
         await CardPileCmd.Add(this, PileType.Hand);
     }
 

@@ -19,7 +19,7 @@ public sealed class FlandreWeaknessPower : ModPowerTemplate
 {
     private const string DamageIncreaseKey = "DamageIncrease";
 
-    private const decimal DamageIncreasePerStack = 0.1m;
+    private const decimal DamageIncreasePercentPerStack = 10m;
 
     public override PowerType Type => PowerType.Debuff;
 
@@ -27,7 +27,7 @@ public sealed class FlandreWeaknessPower : ModPowerTemplate
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DynamicVar(DamageIncreaseKey, DamageIncreasePerStack)
+        new DynamicVar(DamageIncreaseKey, DamageIncreasePercentPerStack)
     ];
 
     public override decimal ModifyDamageMultiplicative(
@@ -41,7 +41,7 @@ public sealed class FlandreWeaknessPower : ModPowerTemplate
         if (target != Owner || !props.IsPoweredAttack())
             return 1m;
 
-        return 1m + DynamicVars[DamageIncreaseKey].BaseValue * Amount;
+        return 1m + (DynamicVars[DamageIncreaseKey].BaseValue / 100m) * Amount;
     }
 
     public override async Task AfterDamageReceived(

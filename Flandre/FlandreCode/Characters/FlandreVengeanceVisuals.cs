@@ -47,8 +47,18 @@ public static class FlandreVengeanceVisuals
     private const string ExprDestroyerInsanity = "407_Insanity";
 
     private static readonly ConditionalWeakTable<NCreature, CombatVengeanceController> CombatTrackers = new();
+    private static readonly ConditionalWeakTable<Creature, CombatVengeanceController> CombatTrackersByEntity = new();
     private static readonly ConditionalWeakTable<NRestSiteCharacter, RestSiteVengeanceController> RestSiteTrackers = new();
     private static readonly ConditionalWeakTable<NMerchantCharacter, MerchantVengeanceController> MerchantTrackers = new();
+
+    public static void RefreshVengeanceState(Creature? creature)
+    {
+        if (creature == null)
+            return;
+
+        if (CombatTrackersByEntity.TryGetValue(creature, out var controller))
+            controller.RefreshVengeanceState();
+    }
 
     private static Harmony? _harmony;
 
@@ -142,6 +152,8 @@ public static class FlandreVengeanceVisuals
 
             var controller = new CombatVengeanceController(__instance, entity);
             CombatTrackers.Add(__instance, controller);
+            CombatTrackersByEntity.Remove(entity);
+            CombatTrackersByEntity.Add(entity, controller);
             controller.Attach();
         }
         catch (Exception ex)
@@ -454,6 +466,9 @@ public static class FlandreVengeanceVisuals
 
             ApplyInitialExpression();
         }
+
+        public void RefreshVengeanceState() =>
+            OnHpOrMaxHpChanged(_entity.CurrentHp, _entity.MaxHp);
 
         private void OnHpOrMaxHpChanged(int _, int __)
         {

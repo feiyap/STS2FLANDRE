@@ -12,7 +12,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Uncommon;
 
 /// <summary>
-///     弱点识破：消耗；施加 5 层弱点，自身每有 1 层力量额外施加 1 层弱点。
+///     弱点识破：消耗；施加 5/8 层弱点，自身每有 1 层力量额外施加 1 层弱点。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreUncommon18 : ModCardTemplate
@@ -50,12 +50,18 @@ public sealed class FlandreUncommon18 : ModCardTemplate
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        var stacks = DynamicVars[WeaknessVarName].BaseValue + Owner.Creature.GetPowerAmount<StrengthPower>();
+        var bonusFromStrength = Math.Max(0, Owner.Creature.GetPowerAmount<StrengthPower>());
+        var stacks = DynamicVars[WeaknessVarName].BaseValue + bonusFromStrength;
         await PowerCmd.Apply<FlandreWeaknessPower>(
             choiceContext,
             cardPlay.Target,
             stacks,
             Owner.Creature,
             this);
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars[WeaknessVarName].UpgradeValueBy(3);
     }
 }

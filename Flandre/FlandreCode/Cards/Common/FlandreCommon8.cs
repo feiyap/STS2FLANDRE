@@ -14,7 +14,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Common;
 
 /// <summary>
-///     弱点突袭：造成 5/6 点伤害；若目标拥有负面效果，额外造成 8/11 点伤害。
+///     弱点攻击：造成 5/6 点伤害；若目标拥有负面效果，额外造成 8/11 点伤害。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreCommon8 : ModCardTemplate

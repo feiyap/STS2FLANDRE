@@ -12,7 +12,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Common;
 
 /// <summary>
-///     觅猎：获得 7/10 点格挡，给予目标 2 层弱点。
+///     觅猎：获得 8/11 点格挡，给予目标 2 层弱点。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreCommon16 : ModCardTemplate
@@ -35,7 +35,7 @@ public sealed class FlandreCommon16 : ModCardTemplate
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new BlockVar(7, ValueProp.Move),
+        new BlockVar(8, ValueProp.Move),
         new PowerVar<FlandreWeaknessPower>(2)
     ];
 

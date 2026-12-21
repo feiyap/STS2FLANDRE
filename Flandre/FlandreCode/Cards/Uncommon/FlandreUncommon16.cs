@@ -1,10 +1,10 @@
 using Flandre.Characters;
+using Flandre.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -16,7 +16,7 @@ namespace Flandre.Cards.Uncommon;
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreUncommon16 : ModCardTemplate
 {
-    private const string DoubleDamageVarName = nameof(DoubleDamagePower);
+    private const string PowerVarName = nameof(FlandreGatherMomentumPower);
 
     private const int BaseEnergyCost = 1;
     private const CardType CardKind = CardType.Skill;
@@ -27,14 +27,14 @@ public sealed class FlandreUncommon16 : ModCardTemplate
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
+        [HoverTipFactory.FromPower<FlandreGatherMomentumPower>()];
 
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new PowerVar<DoubleDamagePower>(1)
+        new PowerVar<FlandreGatherMomentumPower>(1)
     ];
 
     public FlandreUncommon16() : base(BaseEnergyCost, CardKind, CardRarityValue, CardTarget, ShowInCardLibrary)
@@ -43,10 +43,10 @@ public sealed class FlandreUncommon16 : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<DoubleDamagePower>(
+        await PowerCmd.Apply<FlandreGatherMomentumPower>(
             choiceContext,
             Owner.Creature,
-            DynamicVars[DoubleDamageVarName].BaseValue,
+            DynamicVars[PowerVarName].BaseValue,
             Owner.Creature,
             this);
     }

@@ -48,4 +48,9 @@ public sealed class FlandreUncommon19 : ModCardTemplate
             Owner.Creature,
             this);
     }
+
+    protected override void OnUpgrade()
+    {
+        EnergyCost.UpgradeBy(-1);
+    }
 }

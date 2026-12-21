@@ -15,7 +15,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Common;
 
 /// <summary>
-///     狂乱打击：造成 4 点伤害；本场战斗中每失去过一次生命，额外造成 3/4 点伤害。
+///     狂乱打击：造成 7 点伤害；本场战斗中每失去过一次生命，额外造成 3/4 点伤害。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreCommon2 : ModCardTemplate
@@ -29,9 +29,11 @@ public sealed class FlandreCommon2 : ModCardTemplate
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
 
+    protected override HashSet<CardTag> CanonicalTags => new() { CardTag.Strike };
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CalculationBaseVar(4),
+        new CalculationBaseVar(7),
         new ExtraDamageVar(3),
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier(CountHpLossesThisCombat)
     ];

@@ -10,7 +10,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Common;
 
 /// <summary>
-///     屠戮之刃：失去 2 点生命，对所有敌人造成 18/24 点伤害。
+///     屠戮之刃：失去 2 点生命，对所有敌人造成 16/22 点伤害。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreCommon6 : ModCardTemplate
@@ -27,7 +27,7 @@ public sealed class FlandreCommon6 : ModCardTemplate
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new HpLossVar(2),
-        new DamageVar(18, ValueProp.Move)
+        new DamageVar(16, ValueProp.Move)
     ];
 
     public FlandreCommon6() : base(BaseEnergyCost, CardKind, CardRarityValue, CardTarget, ShowInCardLibrary)

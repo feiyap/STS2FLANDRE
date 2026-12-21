@@ -1,0 +1,5 @@
+{
+  "FLANDRE_ENCHANTMENT_TABOO_ENCHANTMENT.title": "Taboo",
+  "FLANDRE_ENCHANTMENT_TABOO_ENCHANTMENT.description": "Removed from your [gold]Deck[/gold] after [blue]{Amount}[/blue] combats.",
+  "FLANDRE_ENCHANTMENT_TABOO_ENCHANTMENT.extraCardText": "Remove from your [gold]Deck[/gold] after [blue]{Amount}[/blue] combats."
+}

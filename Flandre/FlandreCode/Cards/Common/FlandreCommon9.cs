@@ -12,7 +12,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Common;
 
 /// <summary>
-///     刺隙：造成 8/9 点伤害，给予 1/2 层易伤。
+///     撕裂伤口：造成 8/9 点伤害，给予 1/2 层易伤。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreCommon9 : ModCardTemplate

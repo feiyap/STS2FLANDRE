@@ -1,0 +1,5 @@
+{
+  "FLANDRE_ENCHANTMENT_TABOO_ENCHANTMENT.title": "禁忌",
+  "FLANDRE_ENCHANTMENT_TABOO_ENCHANTMENT.description": "在 [blue]{Amount}[/blue] 场战斗后从你的[gold]牌组[/gold]中移除。",
+  "FLANDRE_ENCHANTMENT_TABOO_ENCHANTMENT.extraCardText": "在 [blue]{Amount}[/blue] 场战斗后从你的[gold]牌组[/gold]中移除。"
+}

@@ -11,7 +11,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Uncommon;
 
 /// <summary>
-///     狂暴回响：下 1 次失去生命时，获得等量于失去生命值的狂暴层数。
+///     狂暴回响：下 1 次失去生命时，获得等量于失去生命值的狂暴层数；消耗。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreUncommon21 : ModCardTemplate
@@ -23,6 +23,8 @@ public sealed class FlandreUncommon21 : ModCardTemplate
     private const CardRarity CardRarityValue = CardRarity.Uncommon;
     private const TargetType CardTarget = TargetType.Self;
     private const bool ShowInCardLibrary = true;
+
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
         [HoverTipFactory.FromPower<FlandreFrenzyPower>()];

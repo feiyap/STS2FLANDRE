@@ -26,6 +26,8 @@ public sealed class FlandreCommon3 : ModCardTemplate
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
 
+    protected override HashSet<CardTag> CanonicalTags => new() { CardTag.Strike };
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(10, ValueProp.Move),
@@ -57,5 +59,5 @@ public sealed class FlandreCommon3 : ModCardTemplate
     }
 
     private bool HasNoOtherCardsInHand() =>
-        Owner.PlayerCombatState.Hand.Cards.Count == 1;
+        Owner.PlayerCombatState?.Hand.Cards.All(c => c == this) == true;
 }

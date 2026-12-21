@@ -39,9 +39,12 @@ public sealed class FlandreUncommon17 : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var repeat = IsUpgraded ? 2 : 1;
-        for (var i = 0; i < repeat; i++)
-            await ApplyDebuffsToAllEnemies(choiceContext);
+        await ApplyDebuffsToAllEnemies(choiceContext);
+    }
+
+    protected override void OnUpgrade()
+    {
+        BaseReplayCount += 1;
     }
 
     private async Task ApplyDebuffsToAllEnemies(PlayerChoiceContext choiceContext)

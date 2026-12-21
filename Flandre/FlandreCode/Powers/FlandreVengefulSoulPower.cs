@@ -7,7 +7,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Powers;
 
 /// <summary>
-///     复仇之魂：在复仇状态下，狂暴效果翻倍（由 <see cref="FlandreFrenzyPower" /> 处理）。
+///     复仇天神：在复仇状态下，狂暴效果翻倍（由 <see cref="FlandreFrenzyPower" /> 处理）。
 /// </summary>
 [RegisterPower]
 public sealed class FlandreVengefulSoulPower : ModPowerTemplate

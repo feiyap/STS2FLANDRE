@@ -19,16 +19,16 @@ namespace Flandre.Cards.Uncommon;
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreUncommon4 : ModCardTemplate
 {
-    private const string PlatingVarName = nameof(PlatingPower);
+    private const string BufferVarName = nameof(BufferPower);
 
-    private const int BaseEnergyCost = 2;
+    private const int BaseEnergyCost = 3;
     private const CardType CardKind = CardType.Attack;
     private const CardRarity CardRarityValue = CardRarity.Uncommon;
     private const TargetType CardTarget = TargetType.AnyEnemy;
     private const bool ShowInCardLibrary = true;
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [HoverTipFactory.FromPower<PlatingPower>()];
+        [HoverTipFactory.FromPower<BufferPower>()];
 
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
@@ -38,7 +38,7 @@ public sealed class FlandreUncommon4 : ModCardTemplate
         new CalculationBaseVar(0),
         new ExtraDamageVar(1),
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier(CalculateLostHpAfterSelfDamage),
-        new PowerVar<PlatingPower>(1)
+        new PowerVar<BufferPower>(1)
     ];
 
     public FlandreUncommon4() : base(BaseEnergyCost, CardKind, CardRarityValue, CardTarget, ShowInCardLibrary)
@@ -72,10 +72,10 @@ public sealed class FlandreUncommon4 : ModCardTemplate
                 .Execute(choiceContext);
         }
 
-        await PowerCmd.Apply<PlatingPower>(
+        await PowerCmd.Apply<BufferPower>(
             choiceContext,
             Owner.Creature,
-            DynamicVars[PlatingVarName].BaseValue,
+            DynamicVars[BufferVarName].BaseValue,
             Owner.Creature,
             this);
     }

@@ -32,7 +32,6 @@ public sealed class FlandreBloodRefluxPower : ModPowerTemplate
     {
         if (target != Owner
             || result.UnblockedDamage <= 0
-            || CombatState.CurrentSide != Owner.Side
             || !FlandreVengeanceRules.IsInVengeance(Owner))
             return;
 

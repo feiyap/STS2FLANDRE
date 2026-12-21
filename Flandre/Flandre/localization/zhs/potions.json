@@ -1,0 +1,8 @@
+{
+  "FLANDRE_POTION_FRENZY_ELIXIR_POTION.title": "狂暴秘饮",
+  "FLANDRE_POTION_FRENZY_ELIXIR_POTION.description": "获得 [blue]{FlandreFrenzyPower}[/blue] 层[gold]狂暴[/gold]。",
+  "FLANDRE_POTION_INSTANT_DEATH_POTION.title": "直死药水",
+  "FLANDRE_POTION_INSTANT_DEATH_POTION.description": "给予目标敌人 [blue]{FlandreWeaknessPower}[/blue] 层[gold]弱点[/gold]。",
+  "FLANDRE_POTION_TABOO_ELIXIR_POTION.title": "禁忌魔药",
+  "FLANDRE_POTION_TABOO_ELIXIR_POTION.description": "向你的[gold]牌组[/gold]中加入 1 张本角色卡池的随机稀有牌，并使其获得[gold]附魔：禁忌[/gold]。"
+}

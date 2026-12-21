@@ -13,7 +13,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Uncommon;
 
 /// <summary>
-///     复仇之魂：在复仇状态下，狂暴效果翻倍（强化：固有）。
+///     复仇天神：在复仇状态下，狂暴效果翻倍（强化：固有）。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreUncommon30 : ModCardTemplate

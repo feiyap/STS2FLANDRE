@@ -11,7 +11,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Common;
 
 /// <summary>
-///     狂暴：获得 3/4 层狂暴。
+///     狂暴：获得 3/5 层狂暴。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreCommon14 : ModCardTemplate
@@ -51,6 +51,6 @@ public sealed class FlandreCommon14 : ModCardTemplate
 
     protected override void OnUpgrade()
     {
-        DynamicVars[FrenzyVarName].UpgradeValueBy(1);
+        DynamicVars[FrenzyVarName].UpgradeValueBy(2);
     }
 }

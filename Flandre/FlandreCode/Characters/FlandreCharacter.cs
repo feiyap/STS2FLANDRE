@@ -54,7 +54,7 @@ public sealed class FlandreCharacter : ModCharacterTemplate<FlandreCardPool, Fla
     public override CharacterGender Gender => CharacterGender.Feminine;
 
     // 初始血量和金币。
-    public override int StartingHp => 75;
+    public override int StartingHp => 70;
     public override int StartingGold => 99;
 
     // CharacterAssetProfile 按类别拆分，根据设置项在动态 Spine 与静态立绘之间切换。

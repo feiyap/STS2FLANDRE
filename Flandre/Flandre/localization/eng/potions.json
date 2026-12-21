@@ -1,0 +1,8 @@
+{
+  "FLANDRE_POTION_FRENZY_ELIXIR_POTION.title": "Frenzy Elixir",
+  "FLANDRE_POTION_FRENZY_ELIXIR_POTION.description": "Gain [blue]{FlandreFrenzyPower}[/blue] [gold]Frenzy[/gold].",
+  "FLANDRE_POTION_INSTANT_DEATH_POTION.title": "Instant Death Potion",
+  "FLANDRE_POTION_INSTANT_DEATH_POTION.description": "Apply [blue]{FlandreWeaknessPower}[/blue] [gold]Weakness[/gold] to an enemy.",
+  "FLANDRE_POTION_TABOO_ELIXIR_POTION.title": "Taboo Elixir",
+  "FLANDRE_POTION_TABOO_ELIXIR_POTION.description": "Add a random Rare card from your card pool to your [gold]Deck[/gold] with the [gold]Taboo[/gold] enchantment."
+}

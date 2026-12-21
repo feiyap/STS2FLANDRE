@@ -27,11 +27,12 @@ public sealed class FlandreFrenziedBloodPower : ModPowerTemplate
 
     public override PowerType Type => PowerType.Buff;
 
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(12, ValueProp.Move)
+        new EnergyVar(1),
+        new DamageVar(12, ValueProp.Unpowered)
     ];
 
     protected override object InitInternalData() => new Data();
@@ -55,18 +56,22 @@ public sealed class FlandreFrenziedBloodPower : ModPowerTemplate
         while (data.HpLossCount >= HpLossesPerTrigger)
         {
             data.HpLossCount -= HpLossesPerTrigger;
-            await PlayerCmd.GainEnergy(1, Owner.Player!);
 
-            var enemies = CombatState.HittableEnemies.ToList();
-            if (enemies.Count == 0)
-                continue;
+            for (var i = 0; i < Amount; i++)
+            {
+                await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner.Player!);
 
-            await CreatureCmd.Damage(
-                choiceContext,
-                enemies,
-                DynamicVars[DamageKey].BaseValue,
-                ValueProp.Move,
-                Owner);
+                var enemies = CombatState.HittableEnemies.ToList();
+                if (enemies.Count == 0)
+                    continue;
+
+                await CreatureCmd.Damage(
+                    choiceContext,
+                    enemies,
+                    DynamicVars[DamageKey].BaseValue,
+                    ValueProp.Unpowered,
+                    Owner);
+            }
         }
     }
 }

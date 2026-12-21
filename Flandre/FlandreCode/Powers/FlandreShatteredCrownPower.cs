@@ -48,6 +48,14 @@ public sealed class FlandreShatteredCrownPower : ModPowerTemplate
         await TryTrigger(choiceContext);
     }
 
+    public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
+    {
+        if (card.Owner != Owner.Player)
+            return;
+
+        await TryTrigger(choiceContext);
+    }
+
     public override async Task AfterDamageReceived(
         PlayerChoiceContext choiceContext,
         Creature target,

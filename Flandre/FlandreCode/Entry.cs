@@ -34,6 +34,7 @@ public partial class Entry
 
         FlandreModSettingsStore.Register();
         FlandreCardTargets.Register();
+        FlandreBloodyNightWishRules.Register();
         FlandreVengeanceVisuals.Register();
 
         // 自动注册扫描会读取当前程序集里的 RegisterCard/RegisterRelic 等 attribute。

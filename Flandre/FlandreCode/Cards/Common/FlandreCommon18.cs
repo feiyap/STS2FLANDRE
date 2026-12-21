@@ -10,7 +10,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Cards.Common;
 
 /// <summary>
-///     血液盾牌：失去 1 点生命，获得 9/12 点格挡。
+///     血液防护：失去 1 点生命，获得 9/12 点格挡。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
 public sealed class FlandreCommon18 : ModCardTemplate

@@ -13,7 +13,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Flandre.Powers;
 
 /// <summary>
-///     狂暴：造成伤害 +Amount，受到伤害 -Amount；持有者回合结束时层数减半（向下取整）。
+///     狂暴：造成伤害 +Amount，受到伤害 -Amount；持有者回合开始时层数减半（向上取整减少）。
 /// </summary>
 [RegisterPower]
 public sealed class FlandreFrenzyPower : ModPowerTemplate
@@ -50,15 +50,20 @@ public sealed class FlandreFrenzyPower : ModPowerTemplate
             ? 2m
             : 1m;
 
-    public override async Task AfterSideTurnEnd(
+    public override async Task BeforeSideTurnStart(
         PlayerChoiceContext choiceContext,
         CombatSide side,
-        IEnumerable<Creature> participants)
+        IReadOnlyList<Creature> participants,
+        ICombatState combatState)
     {
         if (!participants.Contains(Owner))
             return;
 
-        var reduction = Amount / 2;
+        if ((Owner.Player?.PlayerCombatState?.TurnNumber == 1)
+            || (Owner.Side == CombatSide.Enemy && combatState.RoundNumber == 1))
+            return;
+
+        var reduction = (Amount + 1) / 2;
         if (reduction <= 0)
             return;
 

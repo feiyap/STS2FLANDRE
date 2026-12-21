@@ -29,7 +29,7 @@ public sealed class DeathLineRelic : ModRelicTemplate
 
     public override RelicAssetProfile AssetProfile => new(
         IconPath: $"{Entry.ResPath}/images/relics/{GetType().Name}.png",
-        IconOutlinePath: $"{Entry.ResPath}/images/relics/{GetType().Name}.png",
+        IconOutlinePath: $"{Entry.ResPath}/images/relics/{GetType().Name}_outline.png",
         BigIconPath: $"{Entry.ResPath}/images/relics/{GetType().Name}.png");
 
     public override async Task AfterDamageGiven(

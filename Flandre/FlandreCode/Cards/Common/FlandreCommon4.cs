@@ -15,29 +15,42 @@ namespace Flandre.Cards.Common;
 ///     禁忌打击：造成 11/14 点伤害；在 5 场战斗后从牌组中移除。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
-public sealed class FlandreCommon4 : ModCardTemplate
+public sealed class FlandreCommon4 : ModCardTemplate, IFlandreTabooCard
 {
-    private const int CombatsUntilRemoval = 5;
-
     private const int BaseEnergyCost = 1;
     private const CardType CardKind = CardType.Attack;
     private const CardRarity CardRarityValue = CardRarity.Common;
     private const TargetType CardTarget = TargetType.AnyEnemy;
     private const bool ShowInCardLibrary = true;
 
+    private int _combatsUntilRemoval = FlandreTabooRules.DefaultCombatsUntilRemoval;
     private int _combatsSeen;
 
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
 
+    protected override HashSet<CardTag> CanonicalTags => new() { CardTag.Strike };
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(11, ValueProp.Move),
-        new DynamicVar("Combats", CombatsUntilRemoval)
+        FlandreTabooRules.CreateCombatsVar()
     ];
 
     public FlandreCommon4() : base(BaseEnergyCost, CardKind, CardRarityValue, CardTarget, ShowInCardLibrary)
     {
+    }
+
+    [SavedProperty]
+    public int CombatsUntilRemoval
+    {
+        get => _combatsUntilRemoval;
+        set
+        {
+            AssertMutable();
+            _combatsUntilRemoval = value;
+            SyncTabooDynamicVar();
+        }
     }
 
     [SavedProperty]
@@ -48,9 +61,12 @@ public sealed class FlandreCommon4 : ModCardTemplate
         {
             AssertMutable();
             _combatsSeen = value;
-            DynamicVars["Combats"].BaseValue = CombatsUntilRemoval - CombatsSeen;
+            SyncTabooDynamicVar();
         }
     }
+
+    public void SyncTabooDynamicVar() =>
+        FlandreTabooRules.SyncDynamicVar(this, CombatsUntilRemoval, CombatsSeen);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -62,16 +78,8 @@ public sealed class FlandreCommon4 : ModCardTemplate
             .Execute(choiceContext);
     }
 
-    public override async Task AfterCombatEnd(CombatRoom _)
-    {
-        var pile = Pile;
-        if (pile == null || pile.Type != PileType.Deck)
-            return;
-
-        CombatsSeen++;
-        if (CombatsSeen >= CombatsUntilRemoval && Pile?.Type == PileType.Deck)
-            await CardPileCmd.RemoveFromDeck(this);
-    }
+    public override Task AfterCombatEnd(CombatRoom _) =>
+        FlandreTabooRules.HandleAfterCombatEnd(this);
 
     protected override void OnUpgrade()
     {

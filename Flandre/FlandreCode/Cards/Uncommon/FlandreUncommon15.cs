@@ -16,9 +16,8 @@ namespace Flandre.Cards.Uncommon;
 ///     禁忌「刻耳柏洛斯割草机」：造成 30/40 点伤害；目标每损失 2 点生命，额外造成 1 点伤害；5 场战斗后从牌组移除。
 /// </summary>
 [RegisterCard(typeof(FlandreCardPool))]
-public sealed class FlandreUncommon15 : ModCardTemplate
+public sealed class FlandreUncommon15 : ModCardTemplate, IFlandreTabooCard
 {
-    private const int CombatsUntilRemoval = 5;
     private const int MissingHpPerBonusDamage = 2;
 
     private const int BaseEnergyCost = 3;
@@ -27,6 +26,7 @@ public sealed class FlandreUncommon15 : ModCardTemplate
     private const TargetType CardTarget = TargetType.AnyEnemy;
     private const bool ShowInCardLibrary = true;
 
+    private int _combatsUntilRemoval = FlandreTabooRules.DefaultCombatsUntilRemoval;
     private int _combatsSeen;
 
     public override CardAssetProfile AssetProfile => new(
@@ -35,11 +35,23 @@ public sealed class FlandreUncommon15 : ModCardTemplate
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(30, ValueProp.Move),
-        new DynamicVar("Combats", CombatsUntilRemoval)
+        FlandreTabooRules.CreateCombatsVar()
     ];
 
     public FlandreUncommon15() : base(BaseEnergyCost, CardKind, CardRarityValue, CardTarget, ShowInCardLibrary)
     {
+    }
+
+    [SavedProperty]
+    public int CombatsUntilRemoval
+    {
+        get => _combatsUntilRemoval;
+        set
+        {
+            AssertMutable();
+            _combatsUntilRemoval = value;
+            SyncTabooDynamicVar();
+        }
     }
 
     [SavedProperty]
@@ -50,9 +62,12 @@ public sealed class FlandreUncommon15 : ModCardTemplate
         {
             AssertMutable();
             _combatsSeen = value;
-            DynamicVars["Combats"].BaseValue = CombatsUntilRemoval - CombatsSeen;
+            SyncTabooDynamicVar();
         }
     }
+
+    public void SyncTabooDynamicVar() =>
+        FlandreTabooRules.SyncDynamicVar(this, CombatsUntilRemoval, CombatsSeen);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -65,16 +80,8 @@ public sealed class FlandreUncommon15 : ModCardTemplate
             .Execute(choiceContext);
     }
 
-    public override async Task AfterCombatEnd(CombatRoom _)
-    {
-        var pile = Pile;
-        if (pile == null || pile.Type != PileType.Deck)
-            return;
-
-        CombatsSeen++;
-        if (CombatsSeen >= CombatsUntilRemoval && Pile?.Type == PileType.Deck)
-            await CardPileCmd.RemoveFromDeck(this);
-    }
+    public override Task AfterCombatEnd(CombatRoom _) =>
+        FlandreTabooRules.HandleAfterCombatEnd(this);
 
     protected override void OnUpgrade()
     {
@@ -82,5 +89,5 @@ public sealed class FlandreUncommon15 : ModCardTemplate
     }
 
     private static decimal CalculateBonusDamage(Creature target) =>
-        Math.Max(0m, target.MaxHp - target.CurrentHp) / MissingHpPerBonusDamage;
+        Math.Max(0, target.MaxHp - target.CurrentHp) / MissingHpPerBonusDamage;
 }

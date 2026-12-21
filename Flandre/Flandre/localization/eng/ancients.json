@@ -1,8 +1,8 @@
 {
-  "NEOW.talk.FLANDRE_CHARACTER_FLANDRE_CHARACTER.0-0.char": "I am ready.",
+  "NEOW.talk.FLANDRE_CHARACTER_FLANDRE_CHARACTER.0-0.char": "So this is what lies outside the basement?",
   "NEOW.talk.FLANDRE_CHARACTER_FLANDRE_CHARACTER.0-0.next": "Continue",
-  "NEOW.talk.FLANDRE_CHARACTER_FLANDRE_CHARACTER.0-1.ancient": "[sine]Go... build your character from this template...[/sine]",
-  "DARV.talk.FLANDRE_CHARACTER_FLANDRE_CHARACTER.0-0.char": "This place is still empty.",
+  "NEOW.talk.FLANDRE_CHARACTER_FLANDRE_CHARACTER.0-1.ancient": "[sine]Go... crimson destroyer... the Spire's toys await you...[/sine]",
+  "DARV.talk.FLANDRE_CHARACTER_FLANDRE_CHARACTER.0-0.char": "Whoa, so many shiny things I've never seen!",
   "DARV.talk.FLANDRE_CHARACTER_FLANDRE_CHARACTER.0-0.next": "Continue",
-  "DARV.talk.FLANDRE_CHARACTER_FLANDRE_CHARACTER.0-1.ancient": "Empty is useful! Take something and fill it in!"
+  "DARV.talk.FLANDRE_CHARACTER_FLANDRE_CHARACTER.0-1.ancient": "Pick one if you like—just don't crush it on the spot!"
 }
